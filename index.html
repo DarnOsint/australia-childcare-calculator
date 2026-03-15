@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free Australian Child Care Subsidy (CCS) Calculator 2025. Estimate your childcare subsidy percentage, hourly rate cap, activity test hours, and out-of-pocket costs for centre-based care, family day care, and OSHC.">
+    <meta name="keywords" content="Child Care Subsidy, CCS, childcare costs, activity test, hourly rate cap, family income, centre-based care, Australia, calculator">
+    <title>Australian Childcare Subsidy Calculator 2025 | Free CCS Estimator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Australian Childcare Subsidy Calculator 2025</h1>
+            <p class="subtitle">Estimate your Child Care Subsidy (CCS) and out-of-pocket childcare costs</p>
+        </header>
+
+        <main>
+            <form id="ccs-form" class="card">
+                <h2>Your Details</h2>
+
+                <div class="form-group">
+                    <label for="familyIncome">Combined Family Income (annual, before tax)</label>
+                    <div class="input-prefix">
+                        <span>$</span>
+                        <input type="number" id="familyIncome" min="0" step="1" value="120000" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="numChildren">Number of Children in Care</label>
+                    <select id="numChildren">
+                        <option value="1" selected>1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="careType">Type of Care</label>
+                    <select id="careType">
+                        <option value="centre" selected>Centre Based Day Care</option>
+                        <option value="family">Family Day Care</option>
+                        <option value="oshc">Outside School Hours Care (OSHC)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="hoursPerFortnight">Hours of Care per Fortnight</label>
+                    <input type="number" id="hoursPerFortnight" min="1" max="100" step="1" value="50" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="hourlyFee">Hourly Fee Charged by Provider</label>
+                    <div class="input-prefix">
+                        <span>$</span>
+                        <input type="number" id="hourlyFee" min="0" step="0.01" value="14.00" required>
+                    </div>
+                </div>
+
+                <h2>Activity Test</h2>
+                <p class="hint">Enter recognised activity hours per fortnight for each parent/guardian (work, study, training, volunteering, etc.)</p>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="parent1Hours">Parent 1 — Activity Hours per Fortnight</label>
+                        <input type="number" id="parent1Hours" min="0" max="200" step="1" value="60" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="parent2Hours">Parent 2 — Activity Hours per Fortnight</label>
+                        <input type="number" id="parent2Hours" min="0" max="200" step="1" value="40" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn">Calculate Subsidy</button>
+            </form>
+
+            <section id="results" class="card results hidden">
+                <h2>Your CCS Estimate</h2>
+
+                <div class="result-grid">
+                    <div class="result-item highlight">
+                        <span class="result-label">CCS Percentage</span>
+                        <span class="result-value" id="ccsPercent">—</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Hourly Rate Cap</span>
+                        <span class="result-value" id="rateCap">—</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Subsidised Hours per Fortnight</span>
+                        <span class="result-value" id="subsidisedHours">—</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Subsidy per Hour</span>
+                        <span class="result-value green" id="subsidyPerHour">—</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Out-of-Pocket per Hour</span>
+                        <span class="result-value red" id="oopPerHour">—</span>
+                    </div>
+                </div>
+
+                <h3>Cost Breakdown (per child)</h3>
+                <table class="cost-table">
+                    <thead>
+                        <tr>
+                            <th>Period</th>
+                            <th>Total Fee</th>
+                            <th>CCS Subsidy</th>
+                            <th>Out-of-Pocket</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Weekly</td>
+                            <td id="weeklyFee">—</td>
+                            <td id="weeklySubsidy">—</td>
+                            <td id="weeklyOop">—</td>
+                        </tr>
+                        <tr>
+                            <td>Fortnightly</td>
+                            <td id="fortnightlyFee">—</td>
+                            <td id="fortnightlySubsidy">—</td>
+                            <td id="fortnightlyOop">—</td>
+                        </tr>
+                        <tr class="annual-row">
+                            <td>Annual (52 weeks)</td>
+                            <td id="annualFee">—</td>
+                            <td id="annualSubsidy">—</td>
+                            <td id="annualOop">—</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <p class="disclaimer">This is an estimate only. Actual CCS amounts are determined by Services Australia based on your confirmed income, activity level, and care arrangements. Rates shown are for the 2025 financial year.</p>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2025 DarnOsint &middot; <a href="https://github.com/DarnOsint/australia-childcare-calculator" target="_blank" rel="noopener">GitHub</a> &middot; MIT License</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
